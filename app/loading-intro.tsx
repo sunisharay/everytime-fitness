@@ -21,13 +21,14 @@ export default function LoadingIntro() {
       void audioRef.current.play().catch(() => setSoundHint(true));
     }
 
-    window.setTimeout(() => setVisible(false), 1450);
+    // Keep the split panels visible until their outward animation finishes.
+    window.setTimeout(() => setVisible(false), 1650);
   }, []);
 
   useEffect(() => {
-    // Always show the intro on a fresh page load; do not suppress it with sessionStorage
-    // or the operating system's reduced-motion setting.
-    const timer = window.setTimeout(() => startIntro(false), 2600);
+    // Keep the intro on screen long enough to be noticed. Visitors can also
+    // start it immediately with sound using the button.
+    const timer = window.setTimeout(() => startIntro(false), 6000);
     return () => window.clearTimeout(timer);
   }, [startIntro]);
 
@@ -37,7 +38,7 @@ export default function LoadingIntro() {
     <div
       className={`${styles.intro} ${opening ? styles.opening : ""}`}
       role="dialog"
-      aria-label="EVERYTIME FITNESS opening animation"
+      aria-label="Everytime Fitness opening animation"
       aria-modal="true"
     >
       <div className={styles.tint} />
@@ -81,7 +82,7 @@ export default function LoadingIntro() {
 
       {soundHint && (
         <span className={styles.soundHint} role="status">
-          Sound was blocked by your browser. The animation will still open.
+          Browser blocked audio. The visual intro will still open automatically.
         </span>
       )}
 
