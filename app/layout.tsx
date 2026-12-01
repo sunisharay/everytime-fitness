@@ -2,6 +2,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+
+import LoadingIntro from "./loading-intro";
 import NavigationFix from "./navigation-fix";
 
 export const metadata: Metadata = {
@@ -44,6 +46,7 @@ export default function RootLayout({
       <body>
         <NavigationFix />
         {children}
+        <LoadingIntro />
       </body>
     </html>
   );

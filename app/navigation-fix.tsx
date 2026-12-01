@@ -12,12 +12,12 @@ export default function NavigationFix() {
       if (!link) return;
 
       const href = link.getAttribute("href");
+
       if (!href || !href.startsWith("#")) return;
 
       const id = decodeURIComponent(href.slice(1));
-      if (!id) return;
-
       const section = document.getElementById(id);
+
       if (!section) return;
 
       event.preventDefault();
