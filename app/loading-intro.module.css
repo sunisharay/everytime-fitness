@@ -1,0 +1,250 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  animation: introOut 0.35s ease 2.15s forwards;
+}
+
+/* The real website stays visible under the intro; there is no solid black page. */
+.tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 5, 3, 0.18);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 1;
+  transition: opacity 1.15s ease;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.15%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: rgba(4, 6, 4, 0.57);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: transform 1.12s cubic-bezier(0.77, 0, 0.175, 1),
+    background 0.7s ease;
+  will-change: transform;
+}
+
+.leftPanel {
+  left: 0;
+  justify-content: flex-end;
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.rightPanel {
+  right: 0;
+  justify-content: flex-start;
+  border-left: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.logoHalf {
+  display: block;
+  width: min(42vw, 620px);
+  height: min(72vh, 680px);
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+  transition: transform 1.12s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.65s ease;
+  will-change: transform, opacity;
+}
+
+.leftLogo {
+  object-position: right center;
+  transform-origin: right center;
+}
+
+.rightLogo {
+  object-position: left center;
+  transform-origin: left center;
+}
+
+.centerFlash {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  opacity: 0;
+  transform: translateX(-50%) scaleY(0.2);
+  background: #ffffff;
+  box-shadow: 0 0 12px 4px rgba(255,255,255,.9),
+    0 0 42px 15px rgba(140,255,0,.62),
+    0 0 100px 35px rgba(140,255,0,.23);
+  pointer-events: none;
+}
+
+.brandLine {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(38px, 8vh, 82px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.6vw, 22px);
+  color: rgba(255,255,255,.94);
+  font: 800 clamp(8px, 1vw, 12px)/1 Arial, Helvetica, sans-serif;
+  letter-spacing: clamp(1.5px, .35vw, 4px);
+  white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(0,0,0,.8);
+  opacity: 1;
+  transition: opacity .45s ease, transform .7s ease;
+}
+
+.brandLine i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8cff00;
+  box-shadow: 0 0 10px rgba(140,255,0,.8);
+}
+
+.soundButton {
+  position: absolute;
+  z-index: 10;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid rgba(140,255,0,.55);
+  border-radius: 3px;
+  color: #fff;
+  background: rgba(4,6,4,.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 800 9px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.soundButton:hover {
+  background: #8cff00;
+  color: #050605;
+  border-color: #8cff00;
+}
+
+.soundDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8cff00;
+  box-shadow: 0 0 9px rgba(140,255,0,.8);
+}
+
+.soundHint {
+  position: absolute;
+  z-index: 10;
+  right: 20px;
+  top: 62px;
+  color: white;
+  font: 10px/1.4 Arial, Helvetica, sans-serif;
+  background: rgba(0,0,0,.65);
+  padding: 7px 10px;
+}
+
+.intro audio {
+  display: none;
+}
+
+/* Opening: the EF halves travel away from the centre and reveal the live page. */
+.opening .leftPanel {
+  transform: translateX(-102%);
+  background: rgba(4, 6, 4, 0.12);
+}
+
+.opening .rightPanel {
+  transform: translateX(102%);
+  background: rgba(4, 6, 4, 0.12);
+}
+
+.opening .leftLogo {
+  transform: translateX(-8vw) scale(.94);
+  opacity: 0;
+}
+
+.opening .rightLogo {
+  transform: translateX(8vw) scale(.94);
+  opacity: 0;
+}
+
+.opening .tint {
+  opacity: 0;
+}
+
+.opening .brandLine {
+  opacity: 0;
+  transform: translate(-50%, 18px);
+}
+
+.opening .centerFlash {
+  animation: centerFlash 0.78s cubic-bezier(.16, .8, .25, 1) both;
+}
+
+.opening .soundButton,
+.opening .soundHint {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+@keyframes centerFlash {
+  0% { opacity: 0; transform: translateX(-50%) scaleY(.12); }
+  18% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+  48% { opacity: .85; transform: translateX(-50%) scaleY(1); }
+  100% { opacity: 0; transform: translateX(-50%) scaleY(.18); }
+}
+
+@keyframes introOut {
+  to { visibility: hidden; }
+}
+
+@media (max-width: 700px) {
+  .panel {
+    background: rgba(4, 6, 4, 0.62);
+  }
+
+  .logoHalf {
+    width: 48vw;
+    height: 58vh;
+  }
+
+  .brandLine {
+    bottom: 13vh;
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+
+  .brandLine i {
+    width: 5px;
+    height: 5px;
+  }
+
+  .soundButton {
+    top: max(13px, env(safe-area-inset-top));
+    right: 12px;
+    padding: 9px 10px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
