@@ -41,8 +41,8 @@ button, a {
 }
 
 img {
-  display: block;
   max-width: 100%;
+  display: block;
 }
 
 /* NAVBAR */
@@ -61,40 +61,20 @@ img {
   padding: 0 7%;
 }
 
-/* FIXED HEADER LOGO */
-
-header.navbar > a.brand {
-  display: flex !important;
+.brand {
+  display: flex;
   align-items: center;
-  justify-content: flex-start;
-  flex: 0 0 185px !important;
-  width: 185px !important;
-  min-width: 0 !important;
-  max-width: 185px !important;
-  height: 80px !important;
-  overflow: hidden !important;
-  position: relative;
-}
-
-header.navbar > a.brand > img.brand-logo {
-  display: block !important;
-  position: static !important;
-  flex: 0 0 72px !important;
-  width: 72px !important;
-  height: 72px !important;
-  min-width: 72px !important;
-  max-width: 72px !important;
-  min-height: 72px !important;
-  max-height: 72px !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  width: 185px;
+  height: 72px;
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  display: block;
+  width: 175px !important;
+  height: 65px !important;
+  max-width: 100%;
   object-fit: contain;
+  display: block;
 }
 
 .desktop-nav {
@@ -1002,31 +982,15 @@ header.navbar > a.brand > img.brand-logo {
   flex-wrap: wrap;
 }
 
-/* FIXED FOOTER LOGO */
-
-footer.footer .footer-brand {
-  display: flex !important;
-  flex: 0 0 200px !important;
-  width: 200px !important;
-  min-width: 0 !important;
-  max-width: 200px !important;
-  height: 85px !important;
-  overflow: hidden !important;
-  align-items: center;
-  justify-content: flex-start;
+.footer-brand {
+  display: block;
+  width: 210px;
+  height: 80px;
 }
 
-footer.footer .footer-brand img.brand-logo {
-  display: block !important;
-  position: static !important;
-  width: 80px !important;
-  height: 80px !important;
-  min-width: 80px !important;
-  max-width: 80px !important;
-  min-height: 80px !important;
-  max-height: 80px !important;
-  object-fit: contain !important;
-  margin: 0 !important;
+.footer-brand .brand-logo {
+  width: 200px !important;
+  height: 75px !important;
 }
 
 .footer-main > p {
@@ -1092,21 +1056,14 @@ footer.footer .footer-brand img.brand-logo {
     padding: 0 5%;
   }
 
-  header.navbar > a.brand {
-    flex-basis: 145px !important;
-    width: 145px !important;
-    max-width: 145px !important;
-    height: 65px !important;
+  .brand {
+    width: 145px;
+    height: 60px;
   }
 
-  header.navbar > a.brand > img.brand-logo {
-    width: 60px !important;
-    height: 60px !important;
-    min-width: 60px !important;
-    max-width: 60px !important;
-    min-height: 60px !important;
-    max-height: 60px !important;
-    flex-basis: 60px !important;
+  .brand-logo {
+    width: 140px !important;
+    height: 55px !important;
   }
 
   .desktop-nav,
@@ -1235,23 +1192,6 @@ footer.footer .footer-brand img.brand-logo {
   .footer {
     padding: 45px 6% 25px;
   }
-
-  footer.footer .footer-brand {
-    flex-basis: 150px !important;
-    width: 150px !important;
-    max-width: 150px !important;
-    height: 70px !important;
-  }
-
-  footer.footer .footer-brand img.brand-logo {
-    width: 65px !important;
-    height: 65px !important;
-    min-width: 65px !important;
-    max-width: 65px !important;
-    min-height: 65px !important;
-    max-height: 65px !important;
-    flex-basis: 65px !important;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1323,3 +1263,147 @@ footer.footer .footer-brand img.brand-logo {
     font-size: 48px;
   }
 }
+
+/* =========================================================
+   PREMIUM 3D BUTTONS + AUTOMATIC SHINE EVERY 2.5 SECONDS
+   Applies to primary buttons, outline buttons, navbar CTA,
+   and membership enquiry buttons.
+   ========================================================= */
+
+.button-primary,
+.button-outline,
+.nav-cta,
+.plan-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: perspective(800px) translateY(0) rotateX(0deg);
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, .65),
+    0 9px 18px rgba(0, 0, 0, .30);
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    background-color .22s ease,
+    color .22s ease,
+    border-color .22s ease;
+}
+
+/* Moving reflective strip: one shine cycle every 2.5 seconds. */
+.button-primary::after,
+.button-outline::after,
+.nav-cta::after,
+.plan-button::after {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: -65%;
+  width: 42%;
+  height: 190%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, .08) 28%,
+    rgba(255, 255, 255, .78) 50%,
+    rgba(255, 255, 255, .12) 72%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  animation: everyTimeButtonShine 2.5s ease-in-out infinite;
+}
+
+@keyframes everyTimeButtonShine {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+  28%, 100% {
+    transform: translateX(390%) skewX(-22deg);
+  }
+}
+
+.button-primary > *,
+.button-outline > *,
+.nav-cta > *,
+.plan-button > * {
+  position: relative;
+  z-index: 2;
+}
+
+.button-primary,
+.nav-cta {
+  box-shadow:
+    0 5px 0 #477d00,
+    0 9px 18px rgba(140, 255, 0, .17);
+}
+
+.button-outline,
+.plan-button {
+  box-shadow:
+    0 5px 0 #303030,
+    0 9px 18px rgba(0, 0, 0, .32);
+}
+
+.button-primary:hover,
+.nav-cta:hover {
+  transform: perspective(800px) translateY(-3px) rotateX(3deg);
+  box-shadow:
+    0 8px 0 #477d00,
+    0 14px 24px rgba(140, 255, 0, .24);
+}
+
+.button-outline:hover,
+.plan-button:hover {
+  transform: perspective(800px) translateY(-3px) rotateX(3deg);
+  box-shadow:
+    0 8px 0 #303030,
+    0 14px 24px rgba(140, 255, 0, .13);
+}
+
+.button-primary:active,
+.button-outline:active,
+.nav-cta:active,
+.plan-button:active {
+  transform: perspective(800px) translateY(3px) rotateX(-2deg) scale(.99);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .7);
+}
+
+.button-primary:focus-visible,
+.button-outline:focus-visible,
+.nav-cta:focus-visible,
+.plan-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.mobile-toggle {
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .65);
+}
+
+.mobile-toggle:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary::after,
+  .button-outline::after,
+  .nav-cta::after,
+  .plan-button::after {
+    animation: none;
+    display: none;
+  }
+
+  .button-primary,
+  .button-outline,
+  .nav-cta,
+  .plan-button,
+  .mobile-toggle {
+    transition: none;
+  }
+}
+
