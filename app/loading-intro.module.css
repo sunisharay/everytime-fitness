@@ -1,14 +1,13 @@
 .intro {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 2147483000;
   overflow: hidden;
-  pointer-events: none;
   isolation: isolate;
-  animation: introOut 0.35s ease 2.15s forwards;
+  pointer-events: auto;
+  background: transparent;
 }
 
-/* The real website stays visible under the intro; there is no solid black page. */
 .tint {
   position: absolute;
   inset: 0;
@@ -27,24 +26,23 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: rgba(4, 6, 4, 0.57);
+  background: rgba(4, 6, 4, 0.55);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
-  transition: transform 1.12s cubic-bezier(0.77, 0, 0.175, 1),
-    background 0.7s ease;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
   will-change: transform;
 }
 
 .leftPanel {
   left: 0;
   justify-content: flex-end;
-  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .rightPanel {
   right: 0;
   justify-content: flex-start;
-  border-left: 1px solid rgba(255, 255, 255, 0.10);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .logoHalf {
@@ -55,8 +53,7 @@
   user-select: none;
   pointer-events: none;
   filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
-  transition: transform 1.12s cubic-bezier(0.77, 0, 0.175, 1),
-    opacity 0.65s ease;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
   will-change: transform, opacity;
 }
 
@@ -79,7 +76,7 @@
   width: 3px;
   opacity: 0;
   transform: translateX(-50%) scaleY(0.2);
-  background: #ffffff;
+  background: #fff;
   box-shadow: 0 0 12px 4px rgba(255,255,255,.9),
     0 0 42px 15px rgba(140,255,0,.62),
     0 0 100px 35px rgba(140,255,0,.23);
@@ -117,27 +114,25 @@
   z-index: 10;
   top: max(18px, env(safe-area-inset-top));
   right: max(20px, env(safe-area-inset-right));
-  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 10px 13px;
-  border: 1px solid rgba(140,255,0,.55);
+  padding: 11px 15px;
+  border: 1px solid rgba(140,255,0,.65);
   border-radius: 3px;
   color: #fff;
-  background: rgba(4,6,4,.56);
+  background: rgba(4,6,4,.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font: 800 9px/1 Arial, Helvetica, sans-serif;
   letter-spacing: 1.2px;
   cursor: pointer;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  transition: opacity .25s ease, background .2s ease, color .2s ease;
 }
 
 .soundButton:hover {
   background: #8cff00;
   color: #050605;
-  border-color: #8cff00;
 }
 
 .soundDot {
@@ -153,9 +148,9 @@
   z-index: 10;
   right: 20px;
   top: 62px;
-  color: white;
+  color: #fff;
   font: 10px/1.4 Arial, Helvetica, sans-serif;
-  background: rgba(0,0,0,.65);
+  background: rgba(0,0,0,.75);
   padding: 7px 10px;
 }
 
@@ -163,15 +158,12 @@
   display: none;
 }
 
-/* Opening: the EF halves travel away from the centre and reveal the live page. */
 .opening .leftPanel {
   transform: translateX(-102%);
-  background: rgba(4, 6, 4, 0.12);
 }
 
 .opening .rightPanel {
   transform: translateX(102%);
-  background: rgba(4, 6, 4, 0.12);
 }
 
 .opening .leftLogo {
@@ -193,14 +185,14 @@
   transform: translate(-50%, 18px);
 }
 
-.opening .centerFlash {
-  animation: centerFlash 0.78s cubic-bezier(.16, .8, .25, 1) both;
-}
-
 .opening .soundButton,
 .opening .soundHint {
   opacity: 0;
-  transition: opacity .25s ease;
+  pointer-events: none;
+}
+
+.opening .centerFlash {
+  animation: centerFlash .78s cubic-bezier(.16, .8, .25, 1) both;
 }
 
 @keyframes centerFlash {
@@ -208,10 +200,6 @@
   18% { opacity: 1; transform: translateX(-50%) scaleY(1); }
   48% { opacity: .85; transform: translateX(-50%) scaleY(1); }
   100% { opacity: 0; transform: translateX(-50%) scaleY(.18); }
-}
-
-@keyframes introOut {
-  to { visibility: hidden; }
 }
 
 @media (max-width: 700px) {
@@ -240,11 +228,5 @@
     right: 12px;
     padding: 9px 10px;
     font-size: 8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro {
-    display: none;
   }
 }

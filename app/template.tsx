@@ -1,11 +1,6 @@
 import type { ReactNode } from "react";
-import LoadingIntro from "./loading-intro";
 
+// The intro is mounted once from the root layout to avoid duplicate overlays.
 export default function Template({ children }: { children: ReactNode }) {
-  return (
-    <>
-      {children}
-      <LoadingIntro />
-    </>
-  );
+  return <>{children}</>;
 }

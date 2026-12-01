@@ -3,85 +3,42 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./loading-intro.module.css";
 
-const INTRO_SEEN_KEY = "everytime-fitness-intro-seen";
-
 export default function LoadingIntro() {
   const [visible, setVisible] = useState(true);
   const [opening, setOpening] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [soundHint, setSoundHint] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const openingRef = useRef(false);
-  const soundEnabledRef = useRef(false);
+  const startedRef = useRef(false);
 
-  const playWhoosh = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const startIntro = useCallback((withSound: boolean) => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    setOpening(true);
 
-    audio.currentTime = 0;
-    void audio.play().catch(() => {
-      // Browsers may block sound until the visitor interacts with the page.
-      setSoundHint(true);
-    });
+    if (withSound && audioRef.current) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.volume = 0.72;
+      void audioRef.current.play().catch(() => setSoundHint(true));
+    }
+
+    window.setTimeout(() => setVisible(false), 1450);
   }, []);
 
   useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(INTRO_SEEN_KEY) === "1") {
-        setVisible(false);
-        return;
-      }
-    } catch {
-      // The intro can still run when session storage is unavailable.
-    }
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      setVisible(false);
-      return;
-    }
-
-    const openingTimer = window.setTimeout(() => {
-      openingRef.current = true;
-      setOpening(true);
-    }, 1150);
-
-    const finishTimer = window.setTimeout(() => {
-      try {
-        window.sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-      } catch {
-        // Ignore storage restrictions; the intro still completes.
-      }
-      setVisible(false);
-    }, 2550);
-
-    return () => {
-      window.clearTimeout(openingTimer);
-      window.clearTimeout(finishTimer);
-    };
-  }, [playWhoosh]);
-
-  const toggleSound = () => {
-    const nextValue = !soundEnabledRef.current;
-    soundEnabledRef.current = nextValue;
-    setSoundEnabled(nextValue);
-    setSoundHint(false);
-
-    if (nextValue) {
-      // The visitor gesture starts the split and the sound together.
-      openingRef.current = true;
-      setOpening(true);
-      playWhoosh();
-    }
-  };
+    // Always show the intro on a fresh page load; do not suppress it with sessionStorage
+    // or the operating system's reduced-motion setting.
+    const timer = window.setTimeout(() => startIntro(false), 2600);
+    return () => window.clearTimeout(timer);
+  }, [startIntro]);
 
   if (!visible) return null;
 
   return (
     <div
       className={`${styles.intro} ${opening ? styles.opening : ""}`}
-      aria-label="Everytime Fitness logo intro"
-      aria-live="polite"
+      role="dialog"
+      aria-label="EVERYTIME FITNESS opening animation"
+      aria-modal="true"
     >
       <div className={styles.tint} />
 
@@ -116,21 +73,23 @@ export default function LoadingIntro() {
       <button
         type="button"
         className={styles.soundButton}
-        onClick={toggleSound}
-        aria-pressed={soundEnabled}
-        title={soundEnabled ? "Sound enabled" : "Play the opening sound and reveal the website"}
+        onClick={() => startIntro(true)}
       >
         <span className={styles.soundDot} />
-        {soundEnabled ? "SOUND ON" : "ENABLE SOUND + OPEN"}
+        ENABLE SOUND + OPEN
       </button>
 
       {soundHint && (
         <span className={styles.soundHint} role="status">
-          Tap SOUND ON to play the intro effect.
+          Sound was blocked by your browser. The animation will still open.
         </span>
       )}
 
-      <audio ref={audioRef} src="/intro/ef-opening-whoosh.wav" preload="auto" />
+      <audio
+        ref={audioRef}
+        src="/intro/ef-opening-whoosh.wav"
+        preload="auto"
+      />
     </div>
   );
 }
